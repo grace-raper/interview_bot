@@ -1,7 +1,6 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from shared.enums import Recommendation
 from shared.models import DimensionScore
 
 
@@ -19,18 +18,19 @@ class JobDescription:
 class CandidateProfile:
     name: str
     current_job_title: str
-    years_experience: float
-    core_skills: list[str]
-    education: str
-    summary: str
+    years_of_experience: float
+    skills: list[str]
+    resume_summary: str
+    email: str | None = None
+    phone: str | None = None
 
 
 @dataclass
 class CVEvaluation:
-    experience: DimensionScore
-    skills: DimensionScore
-    education: DimensionScore
+    dimension_scores: list[DimensionScore]
     weighted_score: float
     all_valid: bool
-    evaluated_at: str = field(default_factory=lambda: datetime.now(tz=timezone.utc).isoformat())
-    recommendation: Recommendation | None = None
+    evaluated_at: str = datetime.now(tz=timezone.utc).isoformat()
+
+    def score_by_id(self) -> dict[str, DimensionScore]:
+        return {d.dimension_id: d for d in self.dimension_scores}
