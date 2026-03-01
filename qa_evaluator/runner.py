@@ -1,5 +1,4 @@
 import asyncio
-from datetime import datetime, timezone
 
 from qa_evaluator.dimension_evaluator import evaluate_question_dimension
 from qa_evaluator.models import QuestionInput, QuestionEvaluation
