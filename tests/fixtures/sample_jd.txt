@@ -1,0 +1,3 @@
+Senior Backend Engineer role focusing on distributed systems, event-driven architectures, and cloud-native services.
+Requires strong experience with Go or Python, Kafka, PostgreSQL, Redis, Kubernetes, and Terraform.
+Looking for 5+ years experience, ownership of production services, and collaboration with product and frontend teams.

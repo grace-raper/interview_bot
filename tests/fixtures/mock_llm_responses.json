@@ -1,0 +1,10 @@
+{
+  "cv_experience": "{\"score\": \"MEETS\", \"justification\": \"6 years backend experience across Kafka/Go services\"}",
+  "cv_skills": "{\"score\": \"MEETS\", \"justification\": \"Lists Go, Python, Kafka, PostgreSQL, Redis, K8s\"}",
+  "cv_education": "{\"score\": \"MEETS\", \"justification\": \"BSc Computer Science\"}",
+  "cv_profile": "{\"name\": \"Jane Doe\", \"current_job_title\": \"Senior Backend Engineer\", \"years_experience\": 6, \"core_skills\": [\"Go\", \"Python\", \"Kafka\"], \"education\": \"BSc Computer Science\", \"summary\": \"Backend engineer with distributed systems focus\"}",
+  "qa_knowledge": "{\"score\": \"MEETS\", \"justification\": \"Accurately describes event-driven design\"}",
+  "qa_reasoning": "{\"score\": \"APPROACHING\", \"justification\": \"Some tradeoff analysis provided\"}",
+  "qa_communication": "{\"score\": \"MEETS\", \"justification\": \"Clear and concise explanation\"}",
+  "candidate_summary": "{\"strengths\": [\"Strong backend delivery\"], \"areas_for_growth\": [\"More leadership exposure\"], \"flags\": []}"
+}

@@ -1,0 +1,19 @@
+{
+  "cv": {
+    "experience": {"score": "MEETS", "justification": "Relevant backend roles"},
+    "skills": {"score": "MEETS", "justification": "Core stack alignment"},
+    "education": {"score": "MEETS", "justification": "CS degree"}
+  },
+  "qa": {
+    "q1": {
+      "knowledge": {"score": "MEETS", "justification": "Covers main points"},
+      "reasoning": {"score": "APPROACHING", "justification": "Some tradeoffs missing"},
+      "communication": {"score": "MEETS", "justification": "Clear delivery"}
+    }
+  },
+  "candidate_summary": {
+    "strengths": ["Backend scale experience", "Clear communication"],
+    "areas_for_growth": ["More architectural leadership"],
+    "flags": []
+  }
+}

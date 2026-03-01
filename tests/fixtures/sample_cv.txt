@@ -1,0 +1,4 @@
+Jane Doe
+Senior Backend Engineer with 6 years building distributed systems.
+Led teams delivering Kafka pipelines, Go/ Python services, and PostgreSQL/Redis storage.
+AWS certified; experience with Kubernetes and Terraform.
