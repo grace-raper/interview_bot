@@ -1,0 +1,13 @@
+{
+  "active_version": "v1",
+  "v1": {
+    "cv_profile": "v1/cv_profile.md",
+    "cv_experience": "v1/cv_experience.md",
+    "cv_skills": "v1/cv_skills.md",
+    "cv_education": "v1/cv_education.md",
+    "qa_knowledge": "v1/qa_knowledge.md",
+    "qa_reasoning": "v1/qa_reasoning.md",
+    "qa_communication": "v1/qa_communication.md",
+    "candidate_summary": "v1/candidate_summary.md"
+  }
+}
