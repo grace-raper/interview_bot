@@ -1,0 +1,36 @@
+{
+  "cv": "Jane Doe\nSenior Backend Engineer with 6 years building distributed systems. Led Kafka pipelines, Go/Python services, PostgreSQL/Redis storage. AWS certified; experience with Kubernetes and Terraform.",
+  "job_description": "Senior Backend Engineer role focusing on distributed systems, event-driven architectures, and cloud-native services. Requires Go or Python, Kafka, PostgreSQL, Redis, Kubernetes, Terraform, 5+ years experience, ownership of production services.",
+  "questions": [
+    {
+      "question_id": "q1",
+      "question_text": "Explain event-driven architecture and when you would choose it.",
+      "reference_answer": "Covers producers, consumers, topics/queues, decoupling, eventual consistency, idempotency, monitoring.",
+      "candidate_answer": "We used Kafka with producers and consumers to decouple services and handle spikes via topics."
+    },
+    {
+      "question_id": "q2",
+      "question_text": "How would you design a rate limiter for an API?",
+      "reference_answer": "Token bucket/leaky bucket, Redis/shared counter, sliding window, TTL, fairness, distributed considerations.",
+      "candidate_answer": "Use Redis token bucket per key with TTL, refill on interval, reject when empty."
+    },
+    {
+      "question_id": "q3",
+      "question_text": "Describe how you would troubleshoot high latency in a microservice.",
+      "reference_answer": "Measure, trace, profile, check dependencies, DB queries, caching, queues, saturation, deploy safety.",
+      "candidate_answer": "Start with metrics and tracing, check DB slow queries, cache misses, and thread saturation."
+    },
+    {
+      "question_id": "q4",
+      "question_text": "How do you ensure data consistency across services?",
+      "reference_answer": "Idempotency, exactly-once semantics via dedupe, outbox, sagas, retries with backoff, DLQs.",
+      "candidate_answer": "Use idempotent handlers, outbox for writes, retries with backoff, and DLQ for poison messages."
+    },
+    {
+      "question_id": "q5",
+      "question_text": "What are tradeoffs between SQL and NoSQL for this product?",
+      "reference_answer": "Discuss transactions, schema, scaling, performance, secondary indexes, operational maturity.",
+      "candidate_answer": "Prefer PostgreSQL for consistency and joins; consider NoSQL for simple, high-scale key/value workloads."
+    }
+  ]
+}
