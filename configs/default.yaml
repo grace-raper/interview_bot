@@ -1,0 +1,48 @@
+profile_name: "default"
+
+llm:
+  provider: "replicate"
+  model: "openai/gpt-4.1-mini"
+  base_url: "https://api.replicate.com/v1"
+  max_tokens: 2000
+  timeout_seconds: 30
+  max_retries: 2
+
+cv_dimensions:
+  - id: "experience"
+    label: "Experience"
+    prompt_key: "cv_experience"
+    weight: 0.40
+  - id: "skills"
+    label: "Skills"
+    prompt_key: "cv_skills"
+    weight: 0.40
+  - id: "education"
+    label: "Education"
+    prompt_key: "cv_education"
+    weight: 0.20
+
+qa_dimensions:
+  - id: "knowledge"
+    label: "Knowledge"
+    prompt_key: "qa_knowledge"
+    weight: 0.40
+  - id: "reasoning"
+    label: "Reasoning"
+    prompt_key: "qa_reasoning"
+    weight: 0.35
+  - id: "communication"
+    label: "Communication"
+    prompt_key: "qa_communication"
+    weight: 0.25
+
+scoring:
+  cv_weight: 0.40
+  qa_weight: 0.60
+  recommendation_thresholds:
+    strong_proceed: 4.5
+    proceed: 3.5
+    hold: 2.5
+  component_floor_scores:
+    cv_minimum: 2.0
+    qa_minimum: 2.0
