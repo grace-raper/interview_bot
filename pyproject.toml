@@ -1,0 +1,6 @@
+[tool.coverage.run]
+source = ["cv_evaluator", "qa_evaluator", "candidate_evaluator", "shared", "llm"]
+omit = ["tests/*", "scripts/*"]
+
+[tool.coverage.report]
+fail_under = 90

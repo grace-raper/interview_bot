@@ -32,3 +32,8 @@ Copy `.env.example` to `.env` and provide any required keys when later commits a
   ```bash
   REPLICATE_API_KEY="<your_key>" .venv/bin/pytest -m "integration or not integration"
   ```
+
+- **Coverage (unit scope, 90% minimum enforced via pyproject):**
+  ```bash
+  .venv/bin/pytest --cov --cov-report=term-missing
+  ```
