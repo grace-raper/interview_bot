@@ -1,5 +1,6 @@
 from typing import Any
 
+import json
 import httpx
 import pytest
 
@@ -9,9 +10,9 @@ from shared.config import LLMConfig
 
 def _client(max_retries: int = 2):
     cfg = LLMConfig(
-        provider="replicate",
+        provider="openai",
         model="gpt-4.1-mini",
-        base_url="https://api.test/v1",
+        base_url="https://api.test",
         max_tokens=100,
         timeout_seconds=5,
         max_retries=max_retries,
@@ -87,7 +88,7 @@ async def test_request_body_and_headers(monkeypatch):
     async def handler(request: httpx.Request) -> httpx.Response:
         captured["url"] = str(request.url)
         captured["headers"] = dict(request.headers)
-        body = httpx.Request("POST", "x", content=request.content).json()
+        body = json.loads(request.content.decode())
         captured["body"] = body
         return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
 

@@ -15,3 +15,20 @@ pip install -r requirements.txt -r requirements-dev.txt
 ```
 
 Copy `.env.example` to `.env` and provide any required keys when later commits add runtime logic.
+
+## Tests
+
+- **All unit tests (default):**
+  ```bash
+  .venv/bin/pytest
+  ```
+
+- **Integration tests only (requires REPLICATE_API_KEY):**
+  ```bash
+  REPLICATE_API_KEY="<your_key>" .venv/bin/pytest -m integration
+  ```
+
+- **All tests including integration:**
+  ```bash
+  REPLICATE_API_KEY="<your_key>" .venv/bin/pytest -m "integration or not integration"
+  ```

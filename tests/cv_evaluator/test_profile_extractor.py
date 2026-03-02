@@ -16,7 +16,7 @@ PROFILE_JSON = (
 async def test_extract_profile_happy_path(mock_client, prompt_loader):
     mock_client.complete.side_effect = [PROFILE_JSON]
     cv = CVDocument("Sample CV")
-    result = await extract_profile(cv, mock_client, prompt_loader)
+    result = await extract_profile(cv, None, mock_client, prompt_loader)
     assert isinstance(result, CandidateProfile)
     assert result.name == "Jane Doe"
     assert result.years_of_experience == 6
@@ -36,7 +36,7 @@ async def test_extract_profile_retry_then_success(mock_client, prompt_loader):
     mock_client.complete.side_effect = side_effect
 
     cv = CVDocument("Sample CV")
-    result = await extract_profile(cv, mock_client, prompt_loader)
+    result = await extract_profile(cv, None, mock_client, prompt_loader)
     assert len(calls) == 2
     assert result.name == "Jane Doe"
 
@@ -49,7 +49,7 @@ async def test_extract_profile_fails_after_retries(mock_client, prompt_loader):
     mock_client.complete.side_effect = side_effect
     cv = CVDocument("Sample CV")
     with pytest.raises(LLMParseError):
-        await extract_profile(cv, mock_client, prompt_loader)
+        await extract_profile(cv, None, mock_client, prompt_loader)
 
 
 def test_validate_skills_errors_on_invalid():
