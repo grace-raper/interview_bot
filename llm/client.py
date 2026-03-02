@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from dataclasses import dataclass
 from typing import Any, Optional
 
@@ -21,6 +23,7 @@ class LLMClient:
         self._api_key = api_key
         self._base_url = config.base_url.rstrip("/")
         self._transport = transport
+        self._provider = (config.provider or "openai").lower()
 
     async def complete(self, system_prompt: str, user_prompt: str) -> str:
         """
@@ -28,20 +31,37 @@ class LLMClient:
         Returns the assistant message content string.
         Raises RuntimeError after max_retries exhausted.
         """
-        url = f"{self._base_url}/chat/completions"
-        headers = {
-            "Authorization": f"Bearer {self._api_key}",
-            "Content-Type": "application/json",
-        }
-        body = {
-            "model": self._config.model,
-            "max_tokens": self._config.max_tokens,
-            "stream": False,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-        }
+        if self._provider == "replicate":
+            url = f"{self._base_url}/models/{self._config.model}/predictions"
+            headers = {
+                "Authorization": f"Bearer {self._api_key}",
+                "Content-Type": "application/json",
+                "Prefer": "wait",
+            }
+            body = {
+                "input": {
+                    "prompt": user_prompt,
+                    "system_prompt": system_prompt,
+                    "max_tokens": self._config.max_tokens,
+                }
+            }
+            parser = self._extract_replicate_output
+        else:
+            url = f"{self._base_url}/chat/completions"
+            headers = {
+                "Authorization": f"Bearer {self._api_key}",
+                "Content-Type": "application/json",
+            }
+            body = {
+                "model": self._config.model,
+                "max_tokens": self._config.max_tokens,
+                "stream": False,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+            parser = self._extract_content
 
         timeout = self._config.timeout_seconds
         for attempt in range(self._config.max_retries):
@@ -50,7 +70,7 @@ class LLMClient:
                     resp = await http.post(url, json=body, headers=headers)
                 resp.raise_for_status()
                 data = resp.json()
-                return self._extract_content(data)
+                return parser(data)
             except (httpx.HTTPStatusError, httpx.RequestError) as exc:
                 if attempt == self._config.max_retries - 1:
                     raise RuntimeError(
@@ -61,3 +81,10 @@ class LLMClient:
     @staticmethod
     def _extract_content(data: dict[str, Any]) -> str:
         return data["choices"][0]["message"]["content"]
+
+    @staticmethod
+    def _extract_replicate_output(data: dict[str, Any]) -> str:
+        output = data.get("output", "")
+        if isinstance(output, list):
+            return "".join(str(x) for x in output)
+        return str(output)

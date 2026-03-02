@@ -2,6 +2,10 @@ from __future__ import annotations
 
 from typing import Iterable
 
+import sys
+from pathlib import Path
+import uuid
+
 from cv_evaluator.models import CVDocument, CandidateProfile
 from llm.response_parser import (
     LLMParseError,
@@ -11,7 +15,7 @@ from llm.response_parser import (
 )
 
 
-async def extract_profile(cv: CVDocument, client, prompt_loader) -> CandidateProfile:
+async def extract_profile(cv: CVDocument, config, client, prompt_loader, debug_profile: bool = False) -> CandidateProfile:
     """
     Extract a candidate profile from a CV via LLM, with one retry appending STRICT_JSON_SUFFIX.
     Raises LLMParseError after two failed attempts.
@@ -22,6 +26,8 @@ async def extract_profile(cv: CVDocument, client, prompt_loader) -> CandidatePro
 
     for attempt in range(2):
         raw = await client.complete(system, user if attempt == 0 else user + STRICT_JSON_SUFFIX)
+        if debug_profile:
+            _log_raw_profile(raw)
         try:
             data = parse_json_response(raw)
             return _build_profile(data)
@@ -34,8 +40,8 @@ async def extract_profile(cv: CVDocument, client, prompt_loader) -> CandidatePro
 
 
 def _build_profile(data: dict) -> CandidateProfile:
-    name = data["name"]
-    current_job_title = data["current_job_title"]
+    name = str(data.get("name", "")).strip() or "Unknown"
+    current_job_title = str(data.get("current_job_title", "")).strip() or "Unknown"
     years = _extract_years_experience(data)
     skills = _validate_skills_list(data)
     summary = validate_justification(_first_present(data, ["resume_summary", "summary"]))
@@ -78,3 +84,15 @@ def _first_present(data: dict, keys: list[str]):
         if key in data:
             return data[key]
     raise LLMParseError(f"Missing required field; expected one of {keys}")
+
+
+def _log_raw_profile(raw: str) -> None:
+    snippet = raw[:400].replace("\n", "\\n")
+    print(f"[cv_profile raw][truncated] {snippet}", file=sys.stderr)
+
+    base = Path(__file__).parent.parent / "tmp"
+    base.mkdir(exist_ok=True)
+    path = base / f"cv_profile_raw_{uuid.uuid4().hex}.txt"
+    with path.open("w", encoding="utf-8") as f:
+        f.write(raw)
+    print(f"[cv_profile raw][saved] {path}", file=sys.stderr)
